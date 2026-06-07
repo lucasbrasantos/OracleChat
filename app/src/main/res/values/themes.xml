@@ -1,0 +1,19 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <style name="Base.Theme.OracleChat" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:colorBackground">@color/oc_background</item>
+        <item name="android:statusBarColor">@color/oc_background</item>
+        <item name="android:navigationBarColor">@color/oc_background</item>
+        <item name="colorPrimary">@color/oc_primary</item>
+        <item name="colorPrimaryDark">@color/oc_primary</item>
+        <item name="colorAccent">@color/oc_accent</item>
+        <item name="colorSecondary">@color/oc_accent</item>
+        <item name="colorTertiary">@color/oc_accent</item>
+        <item name="colorSurface">@color/oc_surface</item>
+        <item name="android:textColorPrimary">@color/oc_text_primary</item>
+        <item name="android:textColorSecondary">@color/oc_text_secondary</item>
+    </style>
+
+    <style name="Theme.OracleChat" parent="Base.Theme.OracleChat" />
+</resources>

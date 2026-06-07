@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <color name="oc_primary">#0B2B40</color>
+    <color name="oc_accent">#FF9800</color>
+    <color name="oc_background">#F0F4F8</color>
+    <color name="oc_surface">#FFFFFF</color>
+    <color name="oc_text_primary">#071A24</color>
+    <color name="oc_text_secondary">#2C6E8F</color>
+
+    <color name="oc_border">#C8D7E1</color>
+    <color name="oc_surface_alt">#E5EDF3</color>
+    <color name="oc_button_text">#071A24</color>
+    <color name="oc_button_secondary_text">#E6F7FF</color>
+    <color name="oc_message_sent">#0B2B40</color>
+    <color name="oc_message_sent_text">#E6F7FF</color>
+    <color name="oc_message_received">#FFFFFF</color>
+    <color name="oc_message_received_text">#071A24</color>
+</resources>
