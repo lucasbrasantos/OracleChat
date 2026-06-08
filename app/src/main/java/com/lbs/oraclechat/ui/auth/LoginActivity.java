@@ -57,7 +57,7 @@ public class LoginActivity extends AppCompatActivity {
                         Toast.makeText(this, R.string.login_not_found, Toast.LENGTH_SHORT).show();
                         return;
                     }
-                    navigationService.navigateWithSerializable(AppRoute.HOME, HomeActivityContract.EXTRA_USUARIO, usuario);
+                    navigationService.navigateWithSerializable(AppRoute.FEED, HomeActivityContract.EXTRA_USUARIO, usuario);
                     finish();
                 });
             } catch (ApiException exception) {

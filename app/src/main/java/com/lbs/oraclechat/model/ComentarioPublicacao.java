@@ -7,6 +7,8 @@ public class ComentarioPublicacao implements Serializable {
     private String idUsuario;
     private String texto;
     private String dataComentario;
+    private String autorNome;
+    private String autorApelido;
 
     public ComentarioPublicacao() {}
 
@@ -28,4 +30,8 @@ public class ComentarioPublicacao implements Serializable {
     public void setTexto(String texto) { this.texto = texto; }
     public String getDataComentario() { return dataComentario; }
     public void setDataComentario(String dataComentario) { this.dataComentario = dataComentario; }
+    public String getAutorNome() { return autorNome; }
+    public void setAutorNome(String autorNome) { this.autorNome = autorNome; }
+    public String getAutorApelido() { return autorApelido; }
+    public void setAutorApelido(String autorApelido) { this.autorApelido = autorApelido; }
 }

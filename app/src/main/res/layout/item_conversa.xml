@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginHorizontal="6dp"
+    android:layout_marginVertical="4dp"
+    android:background="@drawable/bg_chat_card"
+    android:minHeight="88dp"
+    android:orientation="horizontal"
+    android:padding="14dp">
+
+    <TextView
+        android:id="@+id/conversaInicialTextView"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:background="@drawable/bg_avatar_initial"
+        android:gravity="center"
+        android:textColor="@color/oc_button_text"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        tools:text="A" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="14dp"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/conversaNomeTextView"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="@color/oc_text_primary"
+            android:textSize="17sp"
+            android:textStyle="bold"
+            tools:text="Ana Clara" />
+
+        <TextView
+            android:id="@+id/conversaApelidoTextView"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:textColor="@color/oc_text_secondary"
+            android:textSize="14sp"
+            tools:text="@ana" />
+
+        <TextView
+            android:id="@+id/conversaUltimaMensagemTextView"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:maxLines="2"
+            android:textColor="@color/oc_text_primary"
+            android:textSize="14sp"
+            tools:text="Oi, podemos conversar?" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/conversaDataTextView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:textColor="@color/oc_text_secondary"
+        android:textSize="12sp"
+        tools:text="10:45" />
+
+</LinearLayout>

@@ -96,7 +96,7 @@ public class RegisterActivity extends AppCompatActivity {
                 Usuario usuario = new AuthApiService().register(nome, apelido, dataNascimentoSelecionada, genero);
                 mainHandler.post(() -> {
                     Toast.makeText(this, R.string.register_success, Toast.LENGTH_SHORT).show();
-                    navigationService.navigateWithSerializable(AppRoute.HOME, HomeActivityContract.EXTRA_USUARIO, usuario);
+                    navigationService.navigateWithSerializable(AppRoute.FEED, HomeActivityContract.EXTRA_USUARIO, usuario);
                     finish();
                 });
             } catch (ApiException exception) {

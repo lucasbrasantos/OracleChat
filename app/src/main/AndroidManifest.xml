@@ -16,6 +16,21 @@
         android:usesCleartextTraffic="true"
         android:theme="@style/Theme.OracleChat">
         <activity
+            android:name=".ui.feed.PublicacaoDetailActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.feed.FeedActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.chat.ChatActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.chat.SearchUserActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.chat.ChatListActivity"
+            android:exported="false" />
+        <activity
             android:name=".ui.test.TestNavigationActivity"
             android:exported="false" />
         <activity

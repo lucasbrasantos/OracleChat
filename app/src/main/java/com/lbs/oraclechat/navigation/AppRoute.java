@@ -4,6 +4,8 @@ import android.app.Activity;
 
 import com.lbs.oraclechat.ui.auth.LoginActivity;
 import com.lbs.oraclechat.ui.auth.RegisterActivity;
+import com.lbs.oraclechat.ui.feed.FeedActivity;
+import com.lbs.oraclechat.ui.feed.PublicacaoDetailActivity;
 import com.lbs.oraclechat.ui.home.HomeActivity;
 import com.lbs.oraclechat.ui.onboarding.OnboardingActivity;
 import com.lbs.oraclechat.ui.test.TestNavigationActivity;
@@ -15,6 +17,8 @@ public enum AppRoute {
     REGISTER(RegisterActivity.class),
     ONBOARDING(OnboardingActivity.class),
     HOME(HomeActivity.class),
+    FEED(FeedActivity.class),
+    PUBLICACAO_DETAIL(PublicacaoDetailActivity.class),
     TEST(TestNavigationActivity.class);
 
     private final Class<? extends Activity> activityClass;
