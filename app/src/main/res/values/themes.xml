@@ -1,4 +1,4 @@
-<resources xmlns:tools="http://schemas.android.com/tools">
+﻿<resources xmlns:tools="http://schemas.android.com/tools">
     <style name="Base.Theme.OracleChat" parent="Theme.Material3.DayNight.NoActionBar">
         <item name="android:fontFamily">sans</item>
         <item name="android:windowLightStatusBar">true</item>
@@ -16,4 +16,11 @@
     </style>
 
     <style name="Theme.OracleChat" parent="Base.Theme.OracleChat" />
+
+    <style name="Theme.OracleChat.Splash" parent="Base.Theme.OracleChat">
+        <item name="android:windowBackground">@drawable/bg_welcome_splash</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:statusBarColor">@color/oc_background</item>
+        <item name="android:navigationBarColor">@color/oc_background</item>
+    </style>
 </resources>

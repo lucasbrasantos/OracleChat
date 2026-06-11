@@ -1,10 +1,13 @@
 package com.lbs.oraclechat.ui.auth;
 
 import android.app.DatePickerDialog;
+import android.content.DialogInterface;
+import android.graphics.Typeface;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.text.TextUtils;
+import android.widget.Button;
 import android.widget.EditText;
 import android.widget.RadioGroup;
 import android.widget.TextView;
@@ -12,6 +15,7 @@ import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.ContextCompat;
 
 import com.lbs.oraclechat.R;
 import com.lbs.oraclechat.core.errors.ErrorHandler;
@@ -50,6 +54,7 @@ public class RegisterActivity extends AppCompatActivity {
         campoNome = findViewById(R.id.campoNome);
         campoApelido = findViewById(R.id.campoApelido);
         campoDataNascimento = findViewById(R.id.campoDataNascimento);
+        campoDataNascimento.setTextColor(ContextCompat.getColor(this, R.color.oc_text_primary));
         grupoGenero = findViewById(R.id.grupoGenero);
         navigationService = new NavigationService(this);
 
@@ -72,11 +77,28 @@ public class RegisterActivity extends AppCompatActivity {
                     selectedDate.set(Calendar.MILLISECOND, 0);
                     dataNascimentoSelecionada = new SimpleDateFormat("yyyy-MM-dd", Locale.US).format(selectedDate.getTime());
                     campoDataNascimento.setText(DateFormat.getDateInstance(DateFormat.MEDIUM, Locale.getDefault()).format(selectedDate.getTime()));
+                    campoDataNascimento.setTextColor(ContextCompat.getColor(this, R.color.oc_text_primary));
                 },
                 ano,
                 mes,
                 dia
         );
+
+        dialog.setOnShowListener(dialogInterface -> {
+            Button positiveButton = dialog.getButton(DialogInterface.BUTTON_POSITIVE);
+            if (positiveButton != null) {
+                positiveButton.setText(android.R.string.ok);
+                positiveButton.setTextColor(ContextCompat.getColor(this, R.color.oc_accent));
+                positiveButton.setTypeface(Typeface.DEFAULT_BOLD);
+                positiveButton.setAllCaps(true);
+            }
+
+            Button negativeButton = dialog.getButton(DialogInterface.BUTTON_NEGATIVE);
+            if (negativeButton != null) {
+                negativeButton.setTextColor(ContextCompat.getColor(this, R.color.oc_text_secondary));
+            }
+        });
+
         dialog.show();
     }
 

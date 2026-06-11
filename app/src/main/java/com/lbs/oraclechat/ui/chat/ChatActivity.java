@@ -5,6 +5,7 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.text.TextUtils;
+import android.util.Log;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
@@ -21,8 +22,11 @@ import com.lbs.oraclechat.data.remote.ApiException;
 import com.lbs.oraclechat.data.services.ChatApiService;
 import com.lbs.oraclechat.model.MensagemChatDTO;
 import com.lbs.oraclechat.model.Usuario;
+import com.lbs.oraclechat.navigation.AppRoute;
+import com.lbs.oraclechat.navigation.NavigationService;
 import com.lbs.oraclechat.ui.auth.HomeActivityContract;
-import com.lbs.oraclechat.ui.feed.FeedActivity;
+import com.lbs.oraclechat.ui.profile.OutroPerfilActivity;
+import com.lbs.oraclechat.ui.profile.PerfilActivity;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -32,6 +36,7 @@ import java.util.concurrent.Executors;
 
 public class ChatActivity extends AppCompatActivity {
 
+    private static final String TAG = "OracleChatChat";
     public static final String EXTRA_ID_CONTATO = "extra_id_contato";
     public static final String EXTRA_NOME_CONTATO = "extra_nome_contato";
     public static final String EXTRA_APELIDO_CONTATO = "extra_apelido_contato";
@@ -43,6 +48,7 @@ public class ChatActivity extends AppCompatActivity {
     private final ExecutorService executorService = Executors.newSingleThreadExecutor();
     private final Handler mainHandler = new Handler(Looper.getMainLooper());
     private final Handler pollingHandler = new Handler(Looper.getMainLooper());
+    private final NavigationService navigationService = new NavigationService(this);
     private final MensagensAdapter adapter = new MensagensAdapter();
 
     private Usuario usuario;
@@ -65,9 +71,13 @@ public class ChatActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_chat);
+        Log.d(TAG, "onCreate");
 
         carregarExtras();
+        Log.d(TAG, "extras usuario=" + (usuario == null ? "null" : usuario.getId())
+                + " idContato=" + idContato + " nomeContato=" + nomeContato + " apelidoContato=" + apelidoContato);
         if (usuario == null || TextUtils.isEmpty(idContato)) {
+            Log.w(TAG, "Dados insuficientes para abrir conversa");
             Toast.makeText(this, R.string.database_error, Toast.LENGTH_SHORT).show();
             finish();
             return;
@@ -83,18 +93,21 @@ public class ChatActivity extends AppCompatActivity {
     @Override
     protected void onResume() {
         super.onResume();
+        Log.d(TAG, "onResume iniciarPolling");
         iniciarPolling();
     }
 
     @Override
     protected void onPause() {
         super.onPause();
+        Log.d(TAG, "onPause pararPolling");
         pararPolling();
     }
 
     @Override
     protected void onDestroy() {
         super.onDestroy();
+        Log.d(TAG, "onDestroy");
         pararPolling();
         executorService.shutdown();
     }
@@ -118,6 +131,11 @@ public class ChatActivity extends AppCompatActivity {
         inicialTextView.setText(obterInicial(nomeContato));
         nomeTextView.setText(TextUtils.isEmpty(nomeContato) ? getString(R.string.chat_detail_title) : nomeContato);
         apelidoTextView.setText(TextUtils.isEmpty(apelidoContato) ? "" : getString(R.string.chat_user_label, apelidoContato));
+
+        View.OnClickListener abrirPerfilListener = view -> abrirPerfilContato();
+        inicialTextView.setOnClickListener(abrirPerfilListener);
+        nomeTextView.setOnClickListener(abrirPerfilListener);
+        apelidoTextView.setOnClickListener(abrirPerfilListener);
     }
 
     private void configurarRecycler() {
@@ -142,14 +160,26 @@ public class ChatActivity extends AppCompatActivity {
         bottomNavigationView.setSelectedItemId(R.id.nav_chat);
         bottomNavigationView.setOnItemSelectedListener(item -> {
             if (item.getItemId() == R.id.nav_chat) {
-                Intent intent = new Intent(this, ChatListActivity.class);
-                intent.putExtra(HomeActivityContract.EXTRA_USUARIO, usuario);
-                startActivity(intent);
                 return true;
             }
 
             if (item.getItemId() == R.id.nav_feed) {
-                Intent intent = new Intent(this, FeedActivity.class);
+                Log.d(TAG, "navegacao feed");
+                Intent intent = navigationService.createIntent(AppRoute.FEED);
+                intent.putExtra(HomeActivityContract.EXTRA_USUARIO, usuario);
+                startActivity(intent);
+                return true;
+            }
+            if (item.getItemId() == R.id.nav_groups) {
+                Log.d(TAG, "navegacao grupos");
+                Intent intent = navigationService.createIntent(AppRoute.GRUPOS);
+                intent.putExtra(HomeActivityContract.EXTRA_USUARIO, usuario);
+                startActivity(intent);
+                return true;
+            }
+            if (item.getItemId() == R.id.nav_profile) {
+                Log.d(TAG, "navegacao perfil");
+                Intent intent = navigationService.createIntent(AppRoute.PERFIL);
                 intent.putExtra(HomeActivityContract.EXTRA_USUARIO, usuario);
                 startActivity(intent);
                 return true;
@@ -167,6 +197,7 @@ public class ChatActivity extends AppCompatActivity {
     }
 
     private void carregarMensagensIniciais() {
+        Log.d(TAG, "carregarMensagensIniciais start id_usuario=" + idUsuario() + " id_contato=" + idContato);
         loading = true;
         offsetAtual = 0;
         hasMoreOlder = true;
@@ -176,6 +207,7 @@ public class ChatActivity extends AppCompatActivity {
                 List<MensagemChatDTO> mensagens = chatApiService.getMensagens(idUsuario(), idContato, LIMITE_PAGINA, 0);
                 Collections.reverse(mensagens);
                 mainHandler.post(() -> {
+                    Log.d(TAG, "carregarMensagensIniciais success itens=" + mensagens.size());
                     adapter.setItems(mensagens);
                     atualizarEstadoVazio();
                     loading = false;
@@ -185,11 +217,13 @@ public class ChatActivity extends AppCompatActivity {
                     }
                 });
             } catch (ApiException exception) {
+                Log.e(TAG, "carregarMensagensIniciais ApiException", exception);
                 mainHandler.post(() -> {
                     loading = false;
                     Toast.makeText(this, mensagemOuPadrao(exception.getMessage(), R.string.chat_error_load), Toast.LENGTH_SHORT).show();
                 });
             } catch (Throwable throwable) {
+                Log.e(TAG, "carregarMensagensIniciais erro inesperado", throwable);
                 mainHandler.post(() -> {
                     loading = false;
                     Toast.makeText(this, R.string.chat_error_load, Toast.LENGTH_SHORT).show();
@@ -207,6 +241,7 @@ public class ChatActivity extends AppCompatActivity {
         View anchorView = layoutManager.findViewByPosition(anchorPosition);
         int anchorOffset = anchorView != null ? anchorView.getTop() : 0;
         int offsetSolicitado = offsetAtual + LIMITE_PAGINA;
+        Log.d(TAG, "carregarMensagensAntigas start offset=" + offsetSolicitado + " anchorPosition=" + anchorPosition);
 
         loading = true;
         offsetAtual = offsetSolicitado;
@@ -217,6 +252,7 @@ public class ChatActivity extends AppCompatActivity {
                 Collections.reverse(mensagens);
                 mainHandler.post(() -> {
                     int inseridas = adapter.prependItems(mensagens);
+                    Log.d(TAG, "carregarMensagensAntigas success itens=" + mensagens.size() + " inseridas=" + inseridas);
                     loading = false;
                     hasMoreOlder = mensagens.size() == LIMITE_PAGINA;
                     atualizarEstadoVazio();
@@ -225,12 +261,14 @@ public class ChatActivity extends AppCompatActivity {
                     }
                 });
             } catch (ApiException exception) {
+                Log.e(TAG, "carregarMensagensAntigas ApiException", exception);
                 mainHandler.post(() -> {
                     loading = false;
                     offsetAtual = Math.max(0, offsetAtual - LIMITE_PAGINA);
                     Toast.makeText(this, mensagemOuPadrao(exception.getMessage(), R.string.chat_error_load), Toast.LENGTH_SHORT).show();
                 });
             } catch (Throwable throwable) {
+                Log.e(TAG, "carregarMensagensAntigas erro inesperado", throwable);
                 mainHandler.post(() -> {
                     loading = false;
                     offsetAtual = Math.max(0, offsetAtual - LIMITE_PAGINA);
@@ -245,6 +283,7 @@ public class ChatActivity extends AppCompatActivity {
             return;
         }
 
+        Log.d(TAG, "buscarNovasMensagens start id_usuario=" + idUsuario() + " id_contato=" + idContato);
         executorService.execute(() -> {
             try {
                 List<MensagemChatDTO> mensagens = chatApiService.getMensagens(idUsuario(), idContato, LIMITE_PAGINA, 0);
@@ -258,6 +297,7 @@ public class ChatActivity extends AppCompatActivity {
                 }
 
                 mainHandler.post(() -> {
+                    Log.d(TAG, "buscarNovasMensagens retorno=" + mensagens.size() + " novas=" + novas.size());
                     if (novas.isEmpty()) {
                         return;
                     }
@@ -268,10 +308,10 @@ public class ChatActivity extends AppCompatActivity {
                         rolarParaBaixo();
                     }
                 });
-            } catch (ApiException ignored) {
-                // Polling silencioso para evitar ruído visual em falhas transitórias.
-            } catch (Throwable ignored) {
-                // Mantém a conversa visível mesmo se o polling falhar.
+            } catch (ApiException exception) {
+                Log.w(TAG, "buscarNovasMensagens ApiException", exception);
+            } catch (Throwable throwable) {
+                Log.w(TAG, "buscarNovasMensagens erro inesperado", throwable);
             }
         });
     }
@@ -283,10 +323,12 @@ public class ChatActivity extends AppCompatActivity {
             return;
         }
 
+        Log.d(TAG, "enviarMensagem start id_usuario=" + idUsuario() + " id_contato=" + idContato + " texto_tamanho=" + texto.length());
         executorService.execute(() -> {
             try {
                 MensagemChatDTO mensagem = chatApiService.enviarMensagem(idUsuario(), idContato, texto);
                 mainHandler.post(() -> {
+                    Log.d(TAG, "enviarMensagem success id=" + (mensagem == null ? "null" : mensagem.getId()));
                     if (mensagem != null) {
                         adapter.addItem(mensagem);
                         atualizarEstadoVazio();
@@ -295,8 +337,10 @@ public class ChatActivity extends AppCompatActivity {
                     campoMensagemEditText.setText("");
                 });
             } catch (ApiException exception) {
+                Log.e(TAG, "enviarMensagem ApiException", exception);
                 mainHandler.post(() -> Toast.makeText(this, mensagemOuPadrao(exception.getMessage(), R.string.chat_error_send), Toast.LENGTH_SHORT).show());
             } catch (Throwable throwable) {
+                Log.e(TAG, "enviarMensagem erro inesperado", throwable);
                 mainHandler.post(() -> Toast.makeText(this, R.string.chat_error_send, Toast.LENGTH_SHORT).show());
             }
         });
@@ -308,10 +352,12 @@ public class ChatActivity extends AppCompatActivity {
         }
 
         pollingAtivo = true;
+        Log.d(TAG, "iniciarPolling intervaloMs=" + INTERVALO_POLLING_MS);
         if (pollingRunnable == null) {
             pollingRunnable = new Runnable() {
                 @Override
                 public void run() {
+                    Log.d(TAG, "polling tick loading=" + loading);
                     if (!loading) {
                         buscarNovasMensagens();
                     }
@@ -326,6 +372,7 @@ public class ChatActivity extends AppCompatActivity {
 
     private void pararPolling() {
         pollingAtivo = false;
+        Log.d(TAG, "pararPolling");
         if (pollingRunnable != null) {
             pollingHandler.removeCallbacks(pollingRunnable);
         }
@@ -341,6 +388,25 @@ public class ChatActivity extends AppCompatActivity {
         }
 
         mensagensRecyclerView.post(() -> mensagensRecyclerView.scrollToPosition(adapter.getItemCount() - 1));
+    }
+
+    private void abrirPerfilContato() {
+        Log.d(TAG, "abrirPerfilContato id_contato=" + idContato + " nome=" + nomeContato);
+        if (usuario != null && idContato.equals(usuario.getId())) {
+            Log.d(TAG, "abrindo proprio perfil");
+            Intent intent = navigationService.createIntent(AppRoute.PERFIL);
+            intent.putExtra(HomeActivityContract.EXTRA_USUARIO, usuario);
+            startActivity(intent);
+            return;
+        }
+
+        Log.d(TAG, "abrindo perfil de outro usuario");
+        Intent intent = navigationService.createIntent(AppRoute.OUTRO_PERFIL);
+        intent.putExtra(HomeActivityContract.EXTRA_USUARIO, usuario);
+        intent.putExtra(OutroPerfilActivity.EXTRA_ID_USUARIO, idContato);
+        intent.putExtra(OutroPerfilActivity.EXTRA_NOME_USUARIO, nomeContato);
+        intent.putExtra(OutroPerfilActivity.EXTRA_APELIDO_USUARIO, apelidoContato);
+        startActivity(intent);
     }
 
     private String idUsuario() {

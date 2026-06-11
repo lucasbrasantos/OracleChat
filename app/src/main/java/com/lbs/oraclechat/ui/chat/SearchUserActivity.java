@@ -18,8 +18,9 @@ import com.lbs.oraclechat.R;
 import com.lbs.oraclechat.data.remote.ApiException;
 import com.lbs.oraclechat.data.services.ChatApiService;
 import com.lbs.oraclechat.model.Usuario;
+import com.lbs.oraclechat.navigation.AppRoute;
+import com.lbs.oraclechat.navigation.NavigationService;
 import com.lbs.oraclechat.ui.auth.HomeActivityContract;
-import com.lbs.oraclechat.ui.feed.FeedActivity;
 
 import java.util.List;
 import java.util.concurrent.ExecutorService;
@@ -30,6 +31,7 @@ public class SearchUserActivity extends AppCompatActivity implements UsuariosAda
     private final ChatApiService chatApiService = new ChatApiService();
     private final ExecutorService executorService = Executors.newSingleThreadExecutor();
     private final Handler mainHandler = new Handler(Looper.getMainLooper());
+    private final NavigationService navigationService = new NavigationService(this);
 
     private Usuario usuario;
     private UsuariosAdapter adapter;
@@ -79,7 +81,19 @@ public class SearchUserActivity extends AppCompatActivity implements UsuariosAda
             }
 
             if (item.getItemId() == R.id.nav_feed) {
-                Intent intent = new Intent(this, FeedActivity.class);
+                Intent intent = navigationService.createIntent(AppRoute.FEED);
+                intent.putExtra(HomeActivityContract.EXTRA_USUARIO, usuario);
+                startActivity(intent);
+                return true;
+            }
+            if (item.getItemId() == R.id.nav_groups) {
+                Intent intent = navigationService.createIntent(AppRoute.GRUPOS);
+                intent.putExtra(HomeActivityContract.EXTRA_USUARIO, usuario);
+                startActivity(intent);
+                return true;
+            }
+            if (item.getItemId() == R.id.nav_profile) {
+                Intent intent = navigationService.createIntent(AppRoute.PERFIL);
                 intent.putExtra(HomeActivityContract.EXTRA_USUARIO, usuario);
                 startActivity(intent);
                 return true;

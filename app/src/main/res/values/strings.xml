@@ -1,5 +1,6 @@
-<resources>
+﻿<resources>
     <string name="app_name">OracleChat</string>
+    <string name="brand_logo_desc">Logo do OracleChat</string>
     <string name="home_title">OracleChat</string>
     <string name="home_subtitle">Conversas, grupos e publicacoes em uma rede social conectada ao Oracle.</string>
     <string name="home_navigation_button">Testar navegacao</string>
@@ -74,6 +75,7 @@
     <string name="chat_list_search">Buscar usuario</string>
     <string name="chat_list_search_desc">Procurar usuarios para iniciar conversa</string>
     <string name="chat_search_title">Buscar usuario</string>
+    <string name="chat_search_subtitle">Localize pessoas para iniciar uma conversa.</string>
     <string name="chat_search_hint">Digite nome ou apelido</string>
     <string name="chat_search_empty">Nenhum usuario encontrado.</string>
     <string name="chat_search_loading">Buscando usuarios...</string>
@@ -88,4 +90,66 @@
     <string name="chat_error_search">Nao foi possivel buscar usuarios.</string>
     <string name="chat_user_label">@%1$s</string>
     <string name="chat_last_message_unknown">Sem mensagem</string>
+    <string name="groups_title">Grupos</string>
+    <string name="groups_subtitle">Gerencie seus grupos e convites.</string>
+    <string name="groups_meus">Meus grupos</string>
+    <string name="groups_convites">Convites</string>
+    <string name="groups_empty">Nenhum grupo encontrado.</string>
+    <string name="groups_invites_empty">Nenhum convite pendente.</string>
+    <string name="groups_create">Criar grupo</string>
+    <string name="groups_create_title">Criar grupo</string>
+    <string name="groups_create_subtitle">Defina nome e descrição do novo grupo.</string>
+    <string name="groups_name_hint">Nome do grupo</string>
+    <string name="groups_desc_hint">Descricao do grupo</string>
+    <string name="groups_create_button">Criar</string>
+    <string name="groups_create_success">Grupo criado com sucesso.</string>
+    <string name="groups_error_create">Nao foi possivel criar o grupo.</string>
+    <string name="groups_members_title">Membros do grupo</string>
+    <string name="groups_members_empty">Nenhum membro encontrado.</string>
+    <string name="groups_view_members">Ver membros</string>
+    <string name="groups_member_invite">Convidar</string>
+    <string name="groups_invite_title">Convidar membro</string>
+    <string name="groups_invite_subtitle">Escolha quem voce deseja convidar.</string>
+    <string name="groups_invite_hint">Texto opcional do convite</string>
+    <string name="groups_invite_send">Convidar</string>
+    <string name="groups_invite_search_hint">Buscar usuario para convidar</string>
+    <string name="groups_invite_empty">Nenhum usuario encontrado para convidar.</string>
+    <string name="groups_invite_success">Convite enviado.</string>
+    <string name="groups_invite_accepted">Convite aceito.</string>
+    <string name="groups_invite_rejected">Convite recusado.</string>
+    <string name="groups_error_invite">Nao foi possivel convidar o usuario.</string>
+    <string name="groups_error_load">Nao foi possivel carregar os grupos.</string>
+    <string name="groups_error_members">Nao foi possivel carregar os membros.</string>
+    <string name="groups_accept">Aceitar</string>
+    <string name="groups_reject">Recusar</string>
+    <string name="groups_view_profile">Ver perfil</string>
+    <string name="groups_invite_from">Remetente: %1$s</string>
+    <string name="groups_invite_group">Grupo: %1$s</string>
+    <string name="profile_title">Perfil</string>
+    <string name="profile_edit_title">Editar perfil</string>
+    <string name="profile_other_title">Perfil</string>
+    <string name="profile_edit">Editar perfil</string>
+    <string name="profile_save">Salvar</string>
+    <string name="profile_logout">Sair</string>
+    <string name="profile_logout_confirm">Deseja sair da conta?</string>
+    <string name="profile_logout_success">Sessao encerrada.</string>
+    <string name="profile_viewing_other">Visualizando perfil</string>
+    <string name="profile_viewing_self">Seu perfil</string>
+    <string name="profile_email_hint">Usuario logado via OracleChat</string>
+    <string name="profile_birth_hint">Data de nascimento</string>
+    <string name="profile_gender_male">Masculino</string>
+    <string name="profile_gender_female">Feminino</string>
+    <string name="profile_gender_other">Outro</string>
+    <string name="profile_stats_publications">Publicacoes</string>
+    <string name="profile_stats_comments">Comentarios</string>
+    <string name="profile_stats_likes">Curtidas</string>
+    <string name="profile_message">Enviar mensagem</string>
+    <string name="profile_stats_error">Nao foi possivel carregar as estatisticas.</string>
+    <string name="profile_update_error">Nao foi possivel atualizar o perfil.</string>
 </resources>
+
+
+
+
+
+

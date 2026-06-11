@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
@@ -9,6 +9,7 @@
     <color name="oc_surface">#FFFFFF</color>
     <color name="oc_text_primary">#071A24</color>
     <color name="oc_text_secondary">#2C6E8F</color>
+    <color name="oc_nav_inactive">#6C7A86</color>
 
     <color name="oc_border">#C8D7E1</color>
     <color name="oc_surface_alt">#E5EDF3</color>

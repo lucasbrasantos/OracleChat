@@ -19,6 +19,7 @@ public class PublicacaoAdapter extends RecyclerView.Adapter<PublicacaoAdapter.Vi
 
     public interface Listener {
         void onAbrirPublicacao(Publicacao publicacao);
+        void onAbrirPerfilAutor(Publicacao publicacao);
         void onCurtir(Publicacao publicacao, int position);
     }
 
@@ -67,6 +68,7 @@ public class PublicacaoAdapter extends RecyclerView.Adapter<PublicacaoAdapter.Vi
         holder.texto.setText(publicacao.getTexto());
         holder.curtir.setText((publicacao.isCurtido() ? "Curtido " : "Curtir ") + publicacao.getTotalCurtidas());
         holder.comentarios.setText("Comentarios " + publicacao.getTotalComentarios());
+        holder.autor.setOnClickListener(view -> listener.onAbrirPerfilAutor(publicacao));
         holder.itemView.setOnClickListener(view -> listener.onAbrirPublicacao(publicacao));
         holder.comentarios.setOnClickListener(view -> listener.onAbrirPublicacao(publicacao));
         holder.curtir.setOnClickListener(view -> listener.onCurtir(publicacao, holder.getBindingAdapterPosition()));

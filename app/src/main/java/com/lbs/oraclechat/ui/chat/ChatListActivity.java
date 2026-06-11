@@ -4,6 +4,7 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.util.Log;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -17,8 +18,9 @@ import com.lbs.oraclechat.data.remote.ApiException;
 import com.lbs.oraclechat.data.services.ChatApiService;
 import com.lbs.oraclechat.model.ConversaDTO;
 import com.lbs.oraclechat.model.Usuario;
+import com.lbs.oraclechat.navigation.AppRoute;
+import com.lbs.oraclechat.navigation.NavigationService;
 import com.lbs.oraclechat.ui.auth.HomeActivityContract;
-import com.lbs.oraclechat.ui.feed.FeedActivity;
 
 import java.util.List;
 import java.util.concurrent.ExecutorService;
@@ -26,9 +28,11 @@ import java.util.concurrent.Executors;
 
 public class ChatListActivity extends AppCompatActivity implements ConversasAdapter.Listener {
 
+    private static final String TAG = "OracleChatChatList";
     private final ChatApiService chatApiService = new ChatApiService();
     private final ExecutorService executorService = Executors.newSingleThreadExecutor();
     private final Handler mainHandler = new Handler(Looper.getMainLooper());
+    private final NavigationService navigationService = new NavigationService(this);
     private final List<ConversaDTO> conversas = new java.util.ArrayList<>();
 
     private Usuario usuario;
@@ -39,13 +43,16 @@ public class ChatListActivity extends AppCompatActivity implements ConversasAdap
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_chat_list);
+        Log.d(TAG, "onCreate");
 
         carregarUsuario();
         if (usuario == null) {
+            Log.w(TAG, "Usuario logado ausente no intent");
             Toast.makeText(this, R.string.database_error, Toast.LENGTH_SHORT).show();
             finish();
             return;
         }
+        Log.d(TAG, "Usuario carregado id=" + usuario.getId() + " nome=" + usuario.getNome());
 
         configurarRecycler();
         configurarBottomNavigation();
@@ -80,6 +87,14 @@ public class ChatListActivity extends AppCompatActivity implements ConversasAdap
                 abrirFeed();
                 return true;
             }
+            if (item.getItemId() == R.id.nav_groups) {
+                abrirGrupos();
+                return true;
+            }
+            if (item.getItemId() == R.id.nav_profile) {
+                abrirPerfil();
+                return true;
+            }
 
             Toast.makeText(this, R.string.bottom_not_ready, Toast.LENGTH_SHORT).show();
             return false;
@@ -92,38 +107,59 @@ public class ChatListActivity extends AppCompatActivity implements ConversasAdap
     }
 
     private void carregarConversas() {
+        Log.d(TAG, "carregarConversas start id_usuario=" + idUsuario());
         executorService.execute(() -> {
             try {
                 List<ConversaDTO> itens = chatApiService.getConversas(idUsuario());
                 mainHandler.post(() -> {
+                    Log.d(TAG, "carregarConversas success itens=" + itens.size());
                     conversas.clear();
                     conversas.addAll(itens);
                     adapter.setItems(conversas);
                     emptyTextView.setVisibility(conversas.isEmpty() ? android.view.View.VISIBLE : android.view.View.GONE);
                 });
             } catch (ApiException exception) {
+                Log.e(TAG, "carregarConversas ApiException", exception);
                 mainHandler.post(() -> Toast.makeText(this, exception.getMessage(), Toast.LENGTH_SHORT).show());
             } catch (Throwable throwable) {
+                Log.e(TAG, "carregarConversas erro inesperado", throwable);
                 mainHandler.post(() -> Toast.makeText(this, R.string.chat_error_load, Toast.LENGTH_SHORT).show());
             }
         });
     }
 
     private void abrirBuscaUsuario() {
-        Intent intent = new Intent(this, SearchUserActivity.class);
+        Log.d(TAG, "abrirBuscaUsuario");
+        Intent intent = navigationService.createIntent(AppRoute.SEARCH_USER);
         intent.putExtra(HomeActivityContract.EXTRA_USUARIO, usuario);
         startActivity(intent);
     }
 
     private void abrirFeed() {
-        Intent intent = new Intent(this, FeedActivity.class);
+        Log.d(TAG, "navegacao feed");
+        Intent intent = navigationService.createIntent(AppRoute.FEED);
+        intent.putExtra(HomeActivityContract.EXTRA_USUARIO, usuario);
+        startActivity(intent);
+    }
+
+    private void abrirGrupos() {
+        Log.d(TAG, "navegacao grupos");
+        Intent intent = navigationService.createIntent(AppRoute.GRUPOS);
+        intent.putExtra(HomeActivityContract.EXTRA_USUARIO, usuario);
+        startActivity(intent);
+    }
+
+    private void abrirPerfil() {
+        Log.d(TAG, "navegacao perfil");
+        Intent intent = navigationService.createIntent(AppRoute.PERFIL);
         intent.putExtra(HomeActivityContract.EXTRA_USUARIO, usuario);
         startActivity(intent);
     }
 
     @Override
     public void onAbrirConversa(ConversaDTO conversa) {
-        Intent intent = new Intent(this, ChatActivity.class);
+        Log.d(TAG, "onAbrirConversa id_contato=" + conversa.getIdContato() + " nome=" + conversa.getNome());
+        Intent intent = navigationService.createIntent(AppRoute.CHAT);
         intent.putExtra(HomeActivityContract.EXTRA_USUARIO, usuario);
         intent.putExtra(ChatActivity.EXTRA_ID_CONTATO, conversa.getIdContato());
         intent.putExtra(ChatActivity.EXTRA_NOME_CONTATO, conversa.getNome());
@@ -138,6 +174,7 @@ public class ChatListActivity extends AppCompatActivity implements ConversasAdap
     @Override
     protected void onDestroy() {
         super.onDestroy();
+        Log.d(TAG, "onDestroy");
         executorService.shutdown();
     }
 }

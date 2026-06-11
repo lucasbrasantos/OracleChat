@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
@@ -20,6 +20,27 @@
             android:exported="false" />
         <activity
             android:name=".ui.feed.FeedActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.profile.PerfilActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.profile.EditarPerfilActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.profile.OutroPerfilActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.group.ConvidarMembroActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.group.GrupoMembrosActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.group.CriarGrupoActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.group.GruposActivity"
             android:exported="false" />
         <activity
             android:name=".ui.chat.ChatActivity"
@@ -47,7 +68,8 @@
             android:exported="false" />
         <activity
             android:name=".ui.welcome.WelcomeActivity"
-            android:exported="true">
+            android:exported="true"
+            android:theme="@style/Theme.OracleChat.Splash">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 
@@ -57,3 +79,4 @@
     </application>
 
 </manifest>
+

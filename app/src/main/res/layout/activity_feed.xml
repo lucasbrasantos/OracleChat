@@ -1,29 +1,46 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/feedRoot"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="?android:attr/colorBackground">
+    android:background="@color/oc_background">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:orientation="vertical">
 
-        <TextView
-            android:id="@+id/feedTitleTextView"
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:background="@color/oc_primary"
-            android:paddingStart="20dp"
-            android:paddingTop="28dp"
-            android:paddingEnd="20dp"
-            android:paddingBottom="18dp"
-            android:text="@string/feed_title"
-            android:textColor="@color/oc_button_secondary_text"
-            android:textSize="26sp"
-            android:textStyle="bold" />
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="18dp"
+            android:paddingTop="24dp"
+            android:paddingEnd="18dp"
+            android:paddingBottom="16dp">
+
+            <ImageView
+                android:layout_width="46dp"
+                android:layout_height="46dp"
+                android:background="@drawable/bg_logo_chip"
+                android:contentDescription="@string/brand_logo_desc"
+                android:padding="7dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/logo_app_icon" />
+
+            <TextView
+                android:id="@+id/feedTitleTextView"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="14dp"
+                android:text="@string/feed_title"
+                android:textColor="@color/oc_button_secondary_text"
+                android:textSize="28sp"
+                android:textStyle="bold" />
+        </LinearLayout>
 
         <FrameLayout
             android:layout_width="match_parent"
@@ -56,8 +73,9 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:background="@color/oc_surface"
-            app:itemIconTint="@color/oc_accent"
-            app:itemTextColor="@color/oc_text_primary"
+            app:itemIconTint="@color/nav_item_icon_tint"
+            app:itemRippleColor="@color/oc_surface_alt"
+            app:itemTextColor="@color/nav_item_text_tint"
             app:menu="@menu/menu_bottom_navigation" />
     </LinearLayout>
 
@@ -69,7 +87,9 @@
         android:layout_marginEnd="20dp"
         android:layout_marginBottom="88dp"
         android:contentDescription="@string/feed_new_post_title"
-        android:src="@android:drawable/ic_input_add"
+        android:src="@drawable/ic_add"
         app:backgroundTint="@color/oc_accent"
         app:tint="@color/oc_button_text" />
 </androidx.coordinatorlayout.widget.CoordinatorLayout>
+
+

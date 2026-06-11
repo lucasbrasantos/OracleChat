@@ -1,11 +1,11 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/chatListRoot"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="?android:attr/colorBackground"
+    android:background="@color/oc_background"
     tools:context=".ui.chat.ChatListActivity">
 
     <LinearLayout
@@ -17,29 +17,47 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:background="@color/oc_primary"
-            android:orientation="vertical"
-            android:paddingStart="20dp"
-            android:paddingTop="28dp"
-            android:paddingEnd="20dp"
-            android:paddingBottom="18dp">
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="18dp"
+            android:paddingTop="24dp"
+            android:paddingEnd="18dp"
+            android:paddingBottom="16dp">
 
-            <TextView
-                android:id="@+id/chatListTitleTextView"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/chat_list_title"
-                android:textColor="@color/oc_button_secondary_text"
-                android:textSize="26sp"
-                android:textStyle="bold" />
+            <ImageView
+                android:layout_width="46dp"
+                android:layout_height="46dp"
+                android:background="@drawable/bg_logo_chip"
+                android:contentDescription="@string/brand_logo_desc"
+                android:padding="7dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/logo_app_icon" />
 
-            <TextView
-                android:id="@+id/chatListSubtitleTextView"
-                android:layout_width="wrap_content"
+            <LinearLayout
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
-                android:text="@string/chat_list_subtitle"
-                android:textColor="@color/oc_text_secondary"
-                android:textSize="14sp" />
+                android:layout_marginStart="14dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/chatListTitleTextView"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/chat_list_title"
+                    android:textColor="@color/oc_button_secondary_text"
+                    android:textSize="26sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/chatListSubtitleTextView"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="@string/chat_list_subtitle"
+                    android:textColor="@color/oc_text_secondary"
+                    android:textSize="14sp" />
+            </LinearLayout>
         </LinearLayout>
 
         <FrameLayout
@@ -74,8 +92,9 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:background="@color/oc_surface"
-            app:itemIconTint="@color/oc_accent"
-            app:itemTextColor="@color/oc_text_primary"
+            app:itemIconTint="@color/nav_item_icon_tint"
+            app:itemRippleColor="@color/oc_surface_alt"
+            app:itemTextColor="@color/nav_item_text_tint"
             app:menu="@menu/menu_bottom_navigation" />
     </LinearLayout>
 
@@ -87,8 +106,10 @@
         android:layout_marginEnd="20dp"
         android:layout_marginBottom="88dp"
         android:contentDescription="@string/chat_list_search_desc"
-        android:src="@android:drawable/ic_menu_search"
+        android:src="@drawable/ic_search"
         app:backgroundTint="@color/oc_accent"
         app:tint="@color/oc_button_text" />
 
 </androidx.coordinatorlayout.widget.CoordinatorLayout>
+
+

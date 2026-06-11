@@ -65,7 +65,7 @@ public class NavigationService {
         activity.finish();
     }
 
-    private Intent createIntent(AppRoute route) {
+    public Intent createIntent(AppRoute route) {
         return new Intent(context, route.getActivityClass());
     }
 }

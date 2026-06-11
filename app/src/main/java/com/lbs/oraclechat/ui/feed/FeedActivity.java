@@ -29,6 +29,9 @@ import com.lbs.oraclechat.navigation.AppRoute;
 import com.lbs.oraclechat.navigation.NavigationService;
 import com.lbs.oraclechat.ui.auth.HomeActivityContract;
 import com.lbs.oraclechat.ui.chat.ChatListActivity;
+import com.lbs.oraclechat.ui.group.GruposActivity;
+import com.lbs.oraclechat.ui.profile.PerfilActivity;
+import com.lbs.oraclechat.ui.profile.OutroPerfilActivity;
 
 import org.json.JSONObject;
 
@@ -90,7 +93,19 @@ public class FeedActivity extends AppCompatActivity implements PublicacaoAdapter
                 return true;
             }
             if (item.getItemId() == R.id.nav_chat) {
-                Intent intent = new Intent(this, ChatListActivity.class);
+                Intent intent = navigationService.createIntent(AppRoute.CHAT_LIST);
+                intent.putExtra(HomeActivityContract.EXTRA_USUARIO, usuario);
+                startActivity(intent);
+                return true;
+            }
+            if (item.getItemId() == R.id.nav_groups) {
+                Intent intent = navigationService.createIntent(AppRoute.GRUPOS);
+                intent.putExtra(HomeActivityContract.EXTRA_USUARIO, usuario);
+                startActivity(intent);
+                return true;
+            }
+            if (item.getItemId() == R.id.nav_profile) {
+                Intent intent = navigationService.createIntent(AppRoute.PERFIL);
                 intent.putExtra(HomeActivityContract.EXTRA_USUARIO, usuario);
                 startActivity(intent);
                 return true;
@@ -163,6 +178,27 @@ public class FeedActivity extends AppCompatActivity implements PublicacaoAdapter
         extras.putString(PublicacaoDetailActivity.EXTRA_PUBLICACAO_ID, publicacao.getId());
         extras.putSerializable(HomeActivityContract.EXTRA_USUARIO, usuario);
         navigationService.navigateWithExtras(AppRoute.PUBLICACAO_DETAIL, extras);
+    }
+
+    @Override
+    public void onAbrirPerfilAutor(Publicacao publicacao) {
+        if (publicacao == null) {
+            return;
+        }
+
+        if (usuario != null && publicacao.getIdUsuario() != null && publicacao.getIdUsuario().equals(usuario.getId())) {
+            Intent intent = navigationService.createIntent(AppRoute.PERFIL);
+            intent.putExtra(HomeActivityContract.EXTRA_USUARIO, usuario);
+            startActivity(intent);
+            return;
+        }
+
+        Intent intent = navigationService.createIntent(AppRoute.OUTRO_PERFIL);
+        intent.putExtra(HomeActivityContract.EXTRA_USUARIO, usuario);
+        intent.putExtra(OutroPerfilActivity.EXTRA_ID_USUARIO, publicacao.getIdUsuario());
+        intent.putExtra(OutroPerfilActivity.EXTRA_NOME_USUARIO, publicacao.getAutorNome());
+        intent.putExtra(OutroPerfilActivity.EXTRA_APELIDO_USUARIO, publicacao.getAutorApelido());
+        startActivity(intent);
     }
 
     @Override
