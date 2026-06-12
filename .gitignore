@@ -1,17 +1,42 @@
-*.iml
-.gradle
-/local.properties
-/.idea/caches
-/.idea/libraries
-/.idea/modules.xml
-/.idea/workspace.xml
-/.idea/navEditor.xml
-/.idea/assetWizardSettings.xml
-.DS_Store
-/build
-/captures
-.externalNativeBuild
-.cxx
-local.properties
+# Android / Gradle
+.gradle/
+**/build/
+.cxx/
+.externalNativeBuild/
+.local/
 
+# IDEs
+.idea/
+*.iml
+.vscode/
+
+# Local and sensitive configuration
+local.properties
+*.jks
+*.keystore
+*.pem
+*.p12
+*.env
+*.env.*
+!.env.example
+
+# Generated artifacts
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+*.hprof
+*.log
+*.tmp
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Misc
+captures/
+*.orig
 _*.md
